@@ -1,6 +1,8 @@
-%% ---- 测试... ----
+%% Run the quadrature and basis unit tests
+% Each section displays its own test results. Run TriMeshGenerateTest(type)
+% separately to inspect mesh numbering in a figure.
 
-%% 测试三角形高斯积分
+%% Nine-point triangle quadrature
 disp('----测试三角形高斯积分----')
 fprintf('\n')
 
@@ -9,7 +11,7 @@ testCase1.run
 
 fprintf('\n')
 
-%% 测试局部基函数
+%% Local triangle basis functions
 disp('----测试局部基函数----')
 fprintf('\n')
 

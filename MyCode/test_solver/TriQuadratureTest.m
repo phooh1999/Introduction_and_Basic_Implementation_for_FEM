@@ -1,8 +1,12 @@
 classdef TriQuadratureTest < matlab.unittest.TestCase
+    % Compare the nine-point rule with integral2 on right triangles.
+    % Each ymax describes the sloping edge in physical coordinates.
    
     methods(Test)
         
         function simpleQuad(testCase)
+            % For area A = t_x*t_y/2, the integral of this linear function
+            % is A*(t_x + 2*t_y)/3, its centroid value times the area.
             t_x = 1.3;
             t_y = 0.8;
             vertices = [0, 0;
@@ -18,6 +22,8 @@ classdef TriQuadratureTest < matlab.unittest.TestCase
         end
         
         function squareQuad(testCase)
+            % The exact integral of x^2 + 3*y^2 is A*(t_x^2 + 3*t_y^2)/6,
+            % where A is the triangle area. The rule integrates quadratics exactly.
             t_x = 0.8;
             t_y = 1.3;
             vertices = [0, 0;
@@ -33,7 +39,8 @@ classdef TriQuadratureTest < matlab.unittest.TestCase
         end
         
         function exponentialQuad(testCase)
-            % 没想到精度这么低
+            % The exponential integrand is outside the polynomial exactness
+            % range. The 1e-4 tolerance bounds absolute error for this example.
             t_x = 0.88;
             t_y = 1.88;
             vertices = [0, 0;

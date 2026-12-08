@@ -1,23 +1,24 @@
 function refBasisLib(obj,type)
 
-if type == 0
-    obj.numBasis = 1;
-    obj.refBasisFun = @constant2D;
+if ~(isnumeric(type) && isreal(type) && isscalar(type))
+    error('FEM:Basis:InvalidType','Basis type must be a real numeric scalar.');
 end
 
-if type == 1
-    obj.numBasis = 3;
-    obj.refBasisFun = @lagrangeLinear2D;
-end
-
-if type == 2
-    obj.numBasis = 6;
-    obj.refBasisFun = @lagrangeQuadratic2D;
-end
-
-if type == 3
-    obj.numBasis = 3;
-    obj.refBasisFun = @CrouzeixRaviart2D;
+switch type
+    case 0
+        obj.numBasis = 1;
+        obj.refBasisFun = @constant2D;
+    case 1
+        obj.numBasis = 3;
+        obj.refBasisFun = @lagrangeLinear2D;
+    case 2
+        obj.numBasis = 6;
+        obj.refBasisFun = @lagrangeQuadratic2D;
+    case 3
+        obj.numBasis = 3;
+        obj.refBasisFun = @CrouzeixRaviart2D;
+    otherwise
+        error('FEM:Basis:InvalidType','Use 0 (P0), 1 (P1), 2 (P2), or 3 (CR).');
 end
 
 end
@@ -26,6 +27,8 @@ function f = constant2D(~,~,orderX,orderY)
 
 if orderX == 0 && orderY == 0
     f = 1;
+else
+    f = 0;
 end
 
 end
@@ -43,6 +46,9 @@ elseif orderX == 1 && orderY == 0
 elseif orderX == 0 && orderY == 1
     
     f = [-1; 0; 1];
+
+elseif (orderX == 2 && orderY == 0) || (orderX == 1 && orderY == 1) || (orderX == 0 && orderY == 2)
+    f = zeros(3,1);
         
 end
 
@@ -127,6 +133,9 @@ elseif orderX == 1 && orderY == 0
 elseif orderX == 0 && orderY == 1
     
     f = [-2; 2; 0];
+
+elseif (orderX == 2 && orderY == 0) || (orderX == 1 && orderY == 1) || (orderX == 0 && orderY == 2)
+    f = zeros(3,1);
         
 end
 
