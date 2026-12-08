@@ -1,6 +1,16 @@
 function solve(obj,x0,t0,t1,dt,theta,maxStep,rtol,atol)
 
-N = (t1-t0)/dt;
+if ~isfinite(dt) || dt <= 0 || ~isfinite(t0) || ~isfinite(t1) || t1 < t0
+    error('FEM:Time:InvalidInterval','Use finite times with t1 >= t0 and a finite dt > 0.');
+end
+
+% A fixed step must cover the interval in a whole number of steps.
+stepCount = (t1-t0)/dt;
+N = round(stepCount);
+stepTol = 1e-10;  % Allow this much rounding error in the step count.
+if ~isfinite(stepCount) || (t1 > t0 && N == 0) || abs(stepCount - N) > stepTol
+    error('FEM:Time:NonIntegerSteps','Choose dt so that (t1-t0)/dt is a whole number.');
+end
 
 lhsLinearMat = obj.MMatrix ./dt + theta .* obj.AMatrix;
 rhsLinearMat = obj.MMatrix ./dt - (1-theta) .* obj.AMatrix;
@@ -16,6 +26,9 @@ funRefp = @(x,y,t) -(2 - pi*sin(pi*x)) * cos(2*pi*y)  * cos(2*pi*t);
 for i = 1:N
     
     time = t0 + i*dt;
+    if i == N
+        time = t1;  % Evaluate the final loads and boundary values at t1.
+    end
     
     b_m1 = obj.generateVector(time);
     rhsLinearVec = theta*b_m1 + (1-theta)*b_m - (1-theta)*bN_m + rhsLinearMat*x_m;
