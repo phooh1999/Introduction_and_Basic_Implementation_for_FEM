@@ -1,8 +1,7 @@
 function [errU,errP] = InfinityError(obj)
 
-maxUX = 0;
-maxUY = 0;
-maxP = 0;
+errU = 0;
+errP = 0;
 
 for i = 1 : obj.meshInfo.numElements
     
@@ -16,26 +15,10 @@ for i = 1 : obj.meshInfo.numElements
     diffUY = obj.uElementErrorCompute.evaluate(obj.f2,femValu2,vertices,0,0);
     diffP = obj.pElementErrorCompute.evaluate(obj.p,femValp,vertices,0,0);
     
-    tempUX = max(abs(diffUX));
-    tempUY = max(abs(diffUY));
-    tempP = max(abs(diffP));
-    
-    if tempUX > maxUX
-        maxUX = tempUX;
-    end
-    
-    if tempUY > maxUY
-        maxUY = tempUY;
-    end
-    
-    if tempP > maxP
-        maxP = tempP;
-    end
+    errU = max([errU; abs(diffUX); abs(diffUY)], [], 'includenan');
+    errP = max([errP; abs(diffP)], [], 'includenan');
     
 end
-
-errU = max([maxUX,maxUY]);
-errP = maxP;
 
 end
 

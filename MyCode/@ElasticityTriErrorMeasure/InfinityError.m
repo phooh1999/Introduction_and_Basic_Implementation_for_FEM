@@ -1,7 +1,6 @@
 function err = InfinityError(obj)
 
-maxX = 0;
-maxY = 0;
+err = 0;
 
 for i = 1 : obj.meshInfo.numElements
     
@@ -13,20 +12,9 @@ for i = 1 : obj.meshInfo.numElements
     diffX = obj.elementErrorCompute.evaluate(obj.f1,femVal1,vertices,0,0);
     diffY = obj.elementErrorCompute.evaluate(obj.f2,femVal2,vertices,0,0);
     
-    tempX = max(abs(diffX));
-    tempY = max(abs(diffY));
-    
-    if tempX > maxX
-        maxX = tempX;
-    end
-    
-    if tempY > maxY
-        maxY = tempY;
-    end
+    err = max([err; abs(diffX); abs(diffY)], [], 'includenan');
     
 end
-
-err = max([maxX,maxY]);
 
 end
 
