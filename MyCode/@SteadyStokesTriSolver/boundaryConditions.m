@@ -1,4 +1,7 @@
 function boundaryConditions(obj)
+% After changing boundary types, call generateEquations() before this method
+% to restore the original system. Then call fixPressure() if the new problem
+% needs a pressure reference.
 
 for i = 1 : obj.boundaryInfo.numNodes
     

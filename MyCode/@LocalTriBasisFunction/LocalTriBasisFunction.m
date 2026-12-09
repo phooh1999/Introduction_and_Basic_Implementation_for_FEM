@@ -4,6 +4,10 @@ classdef LocalTriBasisFunction < handle
         numBasis
         refBasisFun
     end
+
+    properties (SetAccess = private)
+        type
+    end
     
     methods
         function obj = LocalTriBasisFunction(type)

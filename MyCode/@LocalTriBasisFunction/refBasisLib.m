@@ -20,6 +20,7 @@ switch type
     otherwise
         error('FEM:Basis:InvalidType','Use 0 (P0), 1 (P1), 2 (P2), or 3 (CR).');
 end
+obj.type = type;
 
 end
 

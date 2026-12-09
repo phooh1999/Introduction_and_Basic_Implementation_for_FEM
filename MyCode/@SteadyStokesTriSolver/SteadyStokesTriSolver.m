@@ -32,6 +32,8 @@ classdef SteadyStokesTriSolver < handle
     
     methods
         function obj = SteadyStokesTriSolver(mesh,uTrialElement,uTestElement,pTrialElement,pTestElement,boundary,uTrial,uTest,pTrial,pTest,gauss,mu,g1,g2,bf1,bf2)
+            checkGalerkinSpace(uTrialElement,uTestElement,uTrial,uTest,'velocity');
+            checkGalerkinSpace(pTrialElement,pTestElement,pTrial,pTest,'pressure');
             obj.meshInfo = mesh;
             obj.uTrialElementInfo = uTrialElement;
             obj.uTestElementInfo = uTestElement;

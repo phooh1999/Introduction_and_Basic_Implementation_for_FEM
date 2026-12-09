@@ -30,6 +30,7 @@ classdef ElasticityTriSolver < handle
     
     methods
         function obj = ElasticityTriSolver(mesh,trialElement,testElement,boundary,trial,test,gauss,lam,mu,g1,g2,bf1,bf2)
+            checkGalerkinSpace(trialElement,testElement,trial,test,'displacement');
             obj.meshInfo = mesh;
             obj.trialElementInfo = trialElement;
             obj.testElementInfo = testElement;

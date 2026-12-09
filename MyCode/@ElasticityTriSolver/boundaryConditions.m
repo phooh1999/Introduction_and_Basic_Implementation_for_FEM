@@ -1,4 +1,6 @@
 function boundaryConditions(obj)
+% After changing boundary types, call generateEquations() before this method
+% to restore the equations at nodes that are no longer Dirichlet.
 
 for i = 1 : obj.boundaryInfo.numNodes
     
