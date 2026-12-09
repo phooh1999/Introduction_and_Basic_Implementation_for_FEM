@@ -30,6 +30,8 @@ for i = 1:maxStep
     
     if norm < 1e-4
         break
+    elseif i == maxStep
+        fprintf('Newton iteration limit (%d) reached. Using the last iterate.\n',maxStep);
     end
     
 end
