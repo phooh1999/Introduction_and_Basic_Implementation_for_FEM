@@ -14,10 +14,7 @@ problemDomain.y = [-0.25,0];
 t0 = 0; t1 = 1;
 
 % steps of the mesh partition
-x_domain = problemDomain.x;
-y_domain = problemDomain.y;
-partitionSteps.x = (x_domain(2) - x_domain(1))/step;
-partitionSteps.y = (y_domain(2) - y_domain(1))/step;
+partitionSteps = TriMeshGenerate.partitionFromStep(problemDomain,step);
 
 % basis function type
 uTrialBasisType = 2;

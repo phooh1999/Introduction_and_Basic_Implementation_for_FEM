@@ -2,10 +2,10 @@ function generatePT(obj, domain, steps, type)
 % 1: 2D Lagrange linear FE
 % 2: 2D Lagrange quadratic FE
 % 3: 2D Crouzeix Raviart FE
+% Use linspace so boundary coordinates match the domain endpoints exactly.
 
 %% 2D Lagrange linear FE
 if type == 1
-    x = [domain.x, domain.y];
     N = [steps.x, steps.y];
     
     r_n = N(2)+1;
@@ -16,15 +16,14 @@ if type == 1
     
     obj.P = zeros(2,number_of_nodes);
     obj.T = zeros(3,number_of_elements);
-    h = [(x(2)-x(1))/N(1),(x(4)-x(3))/N(2)];
+    xNodes = linspace(domain.x(1),domain.x(2),c_n);
+    yNodes = linspace(domain.y(1),domain.y(2),r_n);
     
     for i = 1:r_n
         for j = 1:c_n
-            x0 = x(1)+(j-1)*h(1);
-            y = x(3)+(i-1)*h(2);
             n = (j-1)*r_n+i;
-            obj.P(1,n) = x0;
-            obj.P(2,n) = y;
+            obj.P(1,n) = xNodes(j);
+            obj.P(2,n) = yNodes(i);
         end
     end
     
@@ -43,7 +42,6 @@ end
 
 %% 2D Lagrange quadratic FE
 if type == 2
-    x = [domain.x, domain.y];
     N = [steps.x, steps.y];
     
     r_n = 2*N(2)+1;
@@ -54,15 +52,14 @@ if type == 2
     
     obj.P = zeros(2,number_of_nodes);
     obj.T = zeros(6,number_of_elements);
-    h = [(x(2)-x(1))/(2*N(1)),(x(4)-x(3))/(2*N(2))];
+    xNodes = linspace(domain.x(1),domain.x(2),c_n);
+    yNodes = linspace(domain.y(1),domain.y(2),r_n);
     
     for i = 1:r_n
         for j = 1:c_n
-            x0 = x(1)+(j-1)*h(1);
-            y = x(3)+(i-1)*h(2);
             n = (j-1)*r_n+i;
-            obj.P(1,n) = x0;
-            obj.P(2,n) = y;
+            obj.P(1,n) = xNodes(j);
+            obj.P(2,n) = yNodes(i);
         end
     end
     
@@ -84,9 +81,9 @@ end
 
 if type == 3
     N1 = steps.x;        N2 = steps.y;
-    x0 = domain.x(1);    x1 = domain.x(2);
-    y0 = domain.y(1);    y1 = domain.y(2);
-    dx = (x1-x0)/N1;     dy = (y1-y0)/N2;
+    % Odd indices give grid lines and even indices lie halfway between them.
+    xNodes = linspace(domain.x(1),domain.x(2),2*N1+1);
+    yNodes = linspace(domain.y(1),domain.y(2),2*N2+1);
     
     number_of_nodes = N2*(N1+1) + N1*(2*N2+1);
     number_of_elements = 2*N1*N2;
@@ -96,15 +93,15 @@ if type == 3
     
     for i = 0 : N1
         for j = 1 : N2
-            obj.P(i*(3*N2+1)+j,1) = x0 + i*dx;
-            obj.P(i*(3*N2+1)+j,2) = y0 + (j-1/2)*dy;
+            obj.P(i*(3*N2+1)+j,1) = xNodes(2*i+1);
+            obj.P(i*(3*N2+1)+j,2) = yNodes(2*j);
         end
     end
     
     for i = 1 : N1
         for k = 1 : (2*N2+1)
-            obj.P((3*i-2)*N2+i-1+k,1) = x0 + (i-1/2)*dx;
-            obj.P((3*i-2)*N2+i-1+k,2) = y0 + (k-1)*1/2*dy;
+            obj.P((3*i-2)*N2+i-1+k,1) = xNodes(2*i);
+            obj.P((3*i-2)*N2+i-1+k,2) = yNodes(k);
         end
     end
     

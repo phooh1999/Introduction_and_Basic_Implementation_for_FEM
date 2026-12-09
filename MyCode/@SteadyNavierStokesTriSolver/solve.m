@@ -24,11 +24,15 @@ for i = 1:maxStep
     
     % error estimation
     Wq = rtol * abs(sol) + atol;
-    norm = max(abs(sol - preSol) ./ Wq);
+    scaledUpdate = abs(sol - preSol) ./ Wq;
+    if any(~isfinite(sol)) || any(~isfinite(Wq)) || any(~isfinite(scaledUpdate))
+        error('FEM:Newton:NonfiniteIteration', ...
+            'Nonfinite solution, scale, or update at Newton iteration %d.',i);
+    end
     
     preSol = sol;
     
-    if norm < 1e-4
+    if max(scaledUpdate) < 1e-4
         break
     elseif i == maxStep
         fprintf('Newton iteration limit (%d) reached. Using the last iterate.\n',maxStep);
