@@ -70,6 +70,13 @@ uTestElementInfo = TriMeshGenerate(problemDomain, partitionSteps, uTestBasisType
 pTrialElementInfo = TriMeshGenerate(problemDomain, partitionSteps, pTrialBasisType);
 pTestElementInfo = TriMeshGenerate(problemDomain, partitionSteps, pTestBasisType);
 
+% Chapter 9 prescribes the pressure at (0,0).
+pCoords = pTrialElementInfo.P;
+pressureNode = find(abs(pCoords(:,1)) < 1e-12 & abs(pCoords(:,2)) < 1e-12);
+if ~isscalar(pressureNode)
+    error('FEM:Pressure:ReferenceNode','Expected one pressure node at (0,0).');
+end
+
 boundary = TriMeshBoundary(partitionSteps, uTrialBasisType);
 
 % Prepare Solver
@@ -86,7 +93,7 @@ solver.generateMatrix();
 
 % solve ODE
 x0 = solver.generateInitialVal(iniu1,iniu2,inip);
-solver.solve(x0,t0,t1,dt,theta,25,1e-3,1e-6);
+solver.solve(x0,t0,t1,dt,theta,25,1e-3,1e-6,pressureNode);
 
 % Postprocessing
 funRefu1 = @(x,y) funRefu1_t(x,y,t1);

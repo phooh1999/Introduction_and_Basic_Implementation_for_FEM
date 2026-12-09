@@ -1,4 +1,4 @@
-function solve(obj,x0,t0,t1,dt,theta,maxStep,rtol,atol)
+function solve(obj,x0,t0,t1,dt,theta,maxStep,rtol,atol,pressureNode)
 
 if ~isfinite(dt) || dt <= 0 || ~isfinite(t0) || ~isfinite(t1) || t1 < t0
     error('FEM:Time:InvalidInterval','Use finite times with t1 >= t0 and a finite dt > 0.');
@@ -48,7 +48,7 @@ for i = 1:N
 
         % for Dirichlet boundary conditions
         % fix pressure at one point in the domain Omega
-        obj.fixPressure(funRefp,1,time);
+        obj.fixPressure(funRefp,pressureNode,time);
 
         sol = obj.lhsMatrix\obj.rhsVector;
 

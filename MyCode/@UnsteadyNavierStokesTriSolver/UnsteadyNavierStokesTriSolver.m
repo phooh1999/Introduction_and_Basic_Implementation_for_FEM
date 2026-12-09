@@ -65,7 +65,7 @@ classdef UnsteadyNavierStokesTriSolver < handle
         
         x0 = generateInitialVal(obj,fu1,fu2,fp);
         
-        solve(obj,x0,t0,t1,dt,theta,maxStep,rtol,atol);
+        solve(obj,x0,t0,t1,dt,theta,maxStep,rtol,atol,pressureNode);
 
     end
 end
