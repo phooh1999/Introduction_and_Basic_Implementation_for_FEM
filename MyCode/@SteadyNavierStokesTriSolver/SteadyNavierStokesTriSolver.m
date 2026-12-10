@@ -1,69 +1,24 @@
-classdef SteadyNavierStokesTriSolver < handle
+classdef SteadyNavierStokesTriSolver < IncompressibleFlowTriSolver
 
     properties
-        % Geometry
-        meshInfo
-        
-        uTrialElementInfo
-        uTestElementInfo
-        pTrialElementInfo
-        pTestElementInfo
-        
-        numElements
-        
-        boundaryInfo
-        
-        % Equation
-        uuComputeMethod
-        puComputeMethod
-        
         lhsLinearMatrix
         rhsLinearVector
-        
-        lhsMatrix
-        rhsVector
-        
-        femSolution
-        
-        % other functions required to solve the problem
-        fMu
-        f1
-        f2
-        boundF1
-        boundF2
     end
-    
-    methods
-        function obj = SteadyNavierStokesTriSolver(mesh,uTrialElement,uTestElement,pTrialElement,pTestElement,boundary,uTrial,uTest,pTrial,pTest,gauss,mu,g1,g2,bf1,bf2)
-            checkGalerkinSpace(uTrialElement,uTestElement,uTrial,uTest,'velocity');
-            checkGalerkinSpace(pTrialElement,pTestElement,pTrial,pTest,'pressure');
-            obj.meshInfo = mesh;
-            obj.uTrialElementInfo = uTrialElement;
-            obj.uTestElementInfo = uTestElement;
-            obj.pTrialElementInfo = pTrialElement;
-            obj.pTestElementInfo = pTestElement;
-            obj.numElements = mesh.numElements;
-            obj.boundaryInfo = boundary;
-            
-            obj.uuComputeMethod = TriElementCompute(uTrial,uTest,gauss);
-            obj.puComputeMethod = TriElementCompute(pTrial,uTest,gauss);
-            
-            obj.fMu = mu;
-            obj.f1 = g1;
-            obj.f2 = g2;
-            obj.boundF1 = bf1;
-            obj.boundF2 = bf2;
-        end
-        
-        generateLinearPart(obj);
-        [AN, bN] = generateNonlinearPart(obj,preSol);
-        
-        boundaryConditions(obj);
-        
-        fixPressure(obj,funRefp,index);
-        
-        solve(obj,iniSol,maxStep,rtol,atol);
 
+    methods
+        function obj = SteadyNavierStokesTriSolver(mesh,uTrialElement,uTestElement, ...
+                pTrialElement,pTestElement,boundary,uTrial,uTest,pTrial,pTest, ...
+                gauss,mu,g1,g2,bf1,bf2)
+            obj@IncompressibleFlowTriSolver(mesh,uTrialElement,uTestElement, ...
+                pTrialElement,pTestElement,boundary,uTrial,uTest,pTrial,pTest, ...
+                gauss,mu,g1,g2,bf1,bf2);
+        end
+
+        generateLinearPart(obj);
+        [AN,bN] = generateNonlinearPart(obj,preSol);
+        boundaryConditions(obj);
+        fixPressure(obj,funRefp,index);
+        solve(obj,iniSol,maxStep,rtol,atol);
     end
 end
 

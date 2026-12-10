@@ -40,12 +40,7 @@ for i = 1:maxStep
     
 end
 
-uColSize = obj.uTrialElementInfo.numPoints;
-pColSize = obj.pTrialElementInfo.numPoints;
-solution.u1 = preSol(1:uColSize);
-solution.u2 = preSol(uColSize+1:2*uColSize);
-solution.p = preSol(2*uColSize+1:2*uColSize+pColSize);
-obj.femSolution = solution;
+obj.storeSolution(preSol);
 
 end
 

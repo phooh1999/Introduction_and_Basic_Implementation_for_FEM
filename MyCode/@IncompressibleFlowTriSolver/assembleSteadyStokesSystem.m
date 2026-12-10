@@ -1,6 +1,6 @@
 function [lhsMatrix,rhsVector] = assembleSteadyStokesSystem(solver)
 % Assemble the steady Stokes operator and load in [u1; u2; p] order.
-% The caller supplies the viscosity and body force and applies its boundary conditions.
+% Use the solver's viscosity and body force before applying boundary conditions.
 
 P = solver.meshInfo.P;
 T = solver.meshInfo.T;

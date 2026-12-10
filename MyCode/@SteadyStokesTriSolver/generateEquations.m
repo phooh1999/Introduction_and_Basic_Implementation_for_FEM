@@ -1,4 +1,4 @@
 function generateEquations(obj)
-[obj.lhsMatrix,obj.rhsVector] = assembleSteadyStokesSystem(obj);
+[obj.lhsMatrix,obj.rhsVector] = obj.assembleSteadyStokesSystem();
 end
 
