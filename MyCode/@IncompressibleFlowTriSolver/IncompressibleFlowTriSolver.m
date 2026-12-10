@@ -49,6 +49,7 @@ classdef (Abstract) IncompressibleFlowTriSolver < handle
         end
 
         [lhsMatrix,rhsVector] = assembleSteadyStokesSystem(solver);
+        [AN,bN] = assembleConvectionTerms(obj,preSol);
 
         function storeSolution(obj,x)
             nU = obj.uTrialElementInfo.numPoints;
