@@ -76,11 +76,6 @@ for i = 1:N
     
 end
 
-uColSize = obj.uTrialElementInfo.numPoints;
-pColSize = obj.pTrialElementInfo.numPoints;
-solution.u1 = x_m(1:uColSize);
-solution.u2 = x_m(uColSize+1:2*uColSize);
-solution.p = x_m(2*uColSize+1:2*uColSize+pColSize);
-obj.femSolution = solution;
+obj.storeSolution(x_m);
 
 end
